@@ -40,7 +40,9 @@ contains
     type(field_type),                     intent(in)    :: new_field
 
     type(field_type), pointer :: field_in_collection_ptr
-    type(field_type) :: tmp_field
+    type(field_type)          :: tmp_field
+    logical                   :: found
+    integer                   :: i
 
     nullify( field_in_collection_ptr )
 
@@ -49,7 +51,15 @@ contains
     call log_event(log_scratch_space, log_level_debug)
 
     ! If variable is in the list then overwrite in the cache.
-    if (any(trim(variables) == trim(new_field%get_name()))) then
+    found = .false.
+    do i = 1, size(variables)
+      if (trim(variables(i)) == trim(new_field%get_name())) then
+        found = .true.
+        exit
+      end if
+    end do
+
+    if (found) then
       ! Create cached field copy if it doesn't already exist
       if (.not. field_collection%field_exists(new_field%get_name())) then
         call new_field%copy_field_properties(tmp_field)
