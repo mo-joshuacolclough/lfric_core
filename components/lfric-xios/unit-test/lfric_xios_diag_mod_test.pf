@@ -33,6 +33,7 @@ contains
                               field_is_valid,       &
                               field_is_enabled,     &
                               field_is_active,      &
+                              field_is_read_only,   &
                               get_field_order,      &
                               get_field_grid_ref,   &
                               get_field_domain_ref, &
@@ -77,6 +78,10 @@ contains
     @assertFalse(field_is_active('diag_field_disabled', .true.))
     @assertTrue(field_is_active('diag_field_inactive_at_current_step', .false.))
     @assertFalse(field_is_active('diag_field_inactive_at_current_step', .true.))
+
+    @assertTrue(field_is_read_only('diag_field_read_only'))
+    @assertFalse(field_is_read_only('diag_field'))
+    @assertFalse(field_is_read_only('diag_no_field'))
 
     @assertEqual(get_field_order('diag_field'), 0)
 
