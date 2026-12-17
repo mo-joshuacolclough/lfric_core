@@ -205,8 +205,6 @@ contains
   end function field_is_active
 
   !> @brief Return true if and only if an XIOS field is only read from file.
-  !> @details True when the field has the read_access attribute set, as for
-  !> fields in read-mode files; such a field is never written by XIOS.
   !> @param[in]              unique_id    XIOS id of the field
   !> @return                 Boolean representing read-only status
   function field_is_read_only(unique_id) result(read_only)
