@@ -198,7 +198,10 @@ real(real64), private :: var_var1
   !> @param[inout] domain_ref The domain reference of the test field
   !> @param[inout] grid_ref   The grid reference of the test field
   !> @param[inout] enabled    The enabled flag of the test field
-  subroutine xios_get_field_attr(field_id, axis_ref, domain_ref, grid_ref, enabled)
+  !> @param[inout] read_access The read_access flag of the test field; true
+  !>                          only for the field 'diag_field_read_only'
+  subroutine xios_get_field_attr(field_id, axis_ref, domain_ref, grid_ref, enabled, &
+      read_access)
 
     implicit none
 
@@ -207,10 +210,13 @@ real(real64), private :: var_var1
     character(str_def), optional, intent(inout) :: domain_ref
     character(str_def), optional, intent(inout) :: grid_ref
     logical(l_def), optional,     intent(inout) :: enabled
+    logical(l_def), optional,     intent(inout) :: read_access
 
     if (present(enabled)) then
       enabled = field_id /= 'diag_field_disabled'
     end if
+
+    if (present(read_access)) read_access = field_id == 'diag_field_read_only'
 
     if (present(grid_ref)) then
       select case(field_id)
@@ -389,15 +395,18 @@ real(real64), private :: var_var1
   !> @param[inout, optional] domain_ref  Existenc of domain ref of field
   !> @param[inout, optional] grid_ref    Existence of grid ref of field
   !> @param[inout, optional] enabled     Existence of enabled flag of field
+  !> @param[inout, optional] read_access Existence of read_access flag of field
   subroutine xios_is_defined_field_attr(field_id, axis_ref, domain_ref,       &
-      grid_ref, enabled)
+      grid_ref, enabled, read_access)
     implicit none
     character(len=*),         intent(in)    :: field_id
     logical(l_def), optional, intent(inout) :: axis_ref
     logical(l_def), optional, intent(inout) :: domain_ref
     logical(l_def), optional, intent(inout) :: grid_ref
     logical(l_def), optional, intent(inout) :: enabled
+    logical(l_def), optional, intent(inout) :: read_access
     if (                                                                      &
+      field_id /= 'diag_field_read_only' .and.                                &
       field_id /= 'diag_field_half_level_face_grid' .and.                     &
       field_id /= 'diag_field_full_level_face_grid' .and.                     &
       field_id /= 'diag_field_half_level_edge_grid' .and.                     &
@@ -422,6 +431,7 @@ real(real64), private :: var_var1
     if (present(enabled)) then
       enabled = field_id /= 'diag_field_no_flag'
     end if
+    if (present(read_access)) read_access = field_id == 'diag_field_read_only'
     if (present(axis_ref)) then
       axis_ref =                                                              &
         field_id == 'diag_field_test_axis' .or.                               &

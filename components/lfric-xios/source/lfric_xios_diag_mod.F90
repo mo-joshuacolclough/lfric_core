@@ -69,6 +69,7 @@ module lfric_xios_diag_mod
     field_is_valid,                                                            &
     field_is_enabled,                                                          &
     field_is_active,                                                           &
+    field_is_read_only,                                                        &
     enable_field,                                                              &
     get_field_order,                                                           &
     get_field_grid_ref,                                                        &
@@ -202,6 +203,23 @@ contains
       active = xios_field_is_active(unique_id, at_current_timestep)
     end if
   end function field_is_active
+
+  !> @brief Return true if and only if an XIOS field is only read from file.
+  !> @param[in]              unique_id    XIOS id of the field
+  !> @return                 Boolean representing read-only status
+  function field_is_read_only(unique_id) result(read_only)
+    implicit none
+    character(*), intent(in) :: unique_id
+    logical(l_def) :: has_read_access
+    logical(l_def) :: read_only
+    read_only = .false.
+    if (xios_is_valid_field(unique_id)) then
+      call xios_is_defined_field_attr(unique_id, read_access=has_read_access)
+      if (has_read_access) then
+        call xios_get_field_attr(unique_id, read_access=read_only)
+      end if
+    end if
+  end function field_is_read_only
 
   !> @brief Set the enabled flag of an XIOS field to true
   !> @param[in]              unique_id    XIOS id of the field
