@@ -3,27 +3,28 @@
 ! The file LICENCE, distributed with this code, contains details of the terms
 ! under which the code may be used.
 !-----------------------------------------------------------------------------
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Enterprise.
 
 !> @brief Integration test for caching fields to a field collection
-!> @details
-!>   Checks that selected fields are added to and updated in a field collection,
-!>   while unselected fields leave the collection unchanged.
+!> @details Checks that selected fields are added to and updated in a field
+!>          collection, while unselected fields leave the collection unchanged.
 
 program field_cache_to_collection_test
 
-  use constants_mod,                  only : i_def
+  use constants_mod,                     only : i_def
   use field_cache_to_collection_alg_mod, only : cache_field_to_collection
-  use field_collection_mod,           only : field_collection_type
-  use fs_continuity_mod,              only : W3
-  use function_space_mod,             only : function_space_type
-  use function_space_collection_mod,  only : function_space_collection
-  use log_mod,                        only : log_event, &
-                                             log_scratch_space, &
-                                             LOG_LEVEL_ERROR
-  use test_helpers_mod,               only : print_test_field
-  use test_tiny_world_mod,            only : initialise_tiny_world, &
-                                             finalise_tiny_world,   &
-                                             mesh
+  use field_collection_mod,              only : field_collection_type
+  use fs_continuity_mod,                 only : W3
+  use function_space_mod,                only : function_space_type
+  use function_space_collection_mod,     only : function_space_collection
+  use log_mod,                           only : log_event, &
+                                                log_scratch_space, &
+                                                LOG_LEVEL_ERROR
+  use test_helpers_mod,                  only : print_test_field
+  use test_tiny_world_mod,               only : initialise_tiny_world, &
+                                                finalise_tiny_world,   &
+                                                mesh
 
   implicit none
 
